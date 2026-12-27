@@ -41,7 +41,6 @@
       padding: 24px 20px 64px;
     }
 
-    /* Header */
     header {
       display: flex;
       flex-wrap: wrap;
@@ -109,7 +108,6 @@
       text-decoration: none;
     }
 
-    /* Caveat banner */
     .caveat {
       background: rgba(56, 189, 248, 0.08);
       border: 1px solid rgba(56, 189, 248, 0.28);
@@ -124,7 +122,6 @@
     }
     .caveat strong { color: #fff; }
 
-    /* Scenario bar */
     .scenario-bar {
       display: flex;
       flex-wrap: wrap;
@@ -165,7 +162,6 @@
     }
     .btn.primary:hover { filter: brightness(1.08); }
 
-    /* Layout Grid */
     .grid {
       display: grid;
       grid-template-columns: 380px 1fr;
@@ -193,7 +189,6 @@
       margin-bottom: 16px;
     }
 
-    /* Controls */
     .control {
       margin-bottom: 16px;
     }
@@ -231,7 +226,6 @@
       margin-top: 4px;
     }
 
-    /* Upload zone */
     .upload-box {
       border: 1px dashed var(--border);
       border-radius: 10px;
@@ -253,7 +247,6 @@
       margin-top: 4px;
     }
 
-    /* Verdict Banner */
     .verdict {
       border-radius: var(--radius);
       padding: 16px 18px;
@@ -305,7 +298,6 @@
       color: var(--muted);
     }
 
-    /* Metrics row */
     .metrics {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -339,7 +331,6 @@
       margin-top: 2px;
     }
 
-    /* Trace timeline */
     .trace-list {
       display: flex;
       flex-direction: column;
@@ -386,7 +377,6 @@
     .tag.block { background: var(--red-bg); color: #fca5a5; }
     .tag.muted { background: rgba(147,164,190,0.16); color: var(--muted); }
 
-    /* Export section */
     .export-tabs {
       display: flex;
       gap: 8px;
@@ -458,7 +448,6 @@
     </div>
 
     <div class="grid">
-      <!-- Left: Leash Controls -->
       <aside class="stack-gap">
         <section class="card">
           <h2>Leash vs. Autonomy Controls</h2>
@@ -530,7 +519,6 @@
         </section>
       </aside>
 
-      <!-- Right: Verdict, Trace, Export -->
       <main class="stack-gap">
         <div class="verdict contained" id="verdictBanner">
           <div>
@@ -750,7 +738,6 @@
         return { ...s, status, reason: reasons.join(" · ") || "Allowed" };
       });
 
-      // Blast-radius index (0-100 illustrative score)
       const rawRisk =
         (peakDrift * 40) +
         (maxTier * 10) +
@@ -846,7 +833,6 @@
         exportMode === "json" ? JSON.stringify(charterObj, null, 2) : charterMd;
     }
 
-    // Scenario buttons
     document.querySelectorAll(".scenario-bar .btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".scenario-bar .btn").forEach((b) => b.classList.remove("active"));
@@ -857,12 +843,10 @@
       });
     });
 
-    // Sliders
     ["maxSteps", "mutationTier", "fanOut", "driftTol"].forEach((id) => {
       els[id].addEventListener("input", evaluate);
     });
 
-    // Export tabs
     els.tabJson.addEventListener("click", () => {
       exportMode = "json";
       els.tabJson.classList.add("active");
@@ -876,7 +860,6 @@
       evaluate();
     });
 
-    // Copy & Download
     els.copyExport.addEventListener("click", async () => {
       await navigator.clipboard.writeText(els.exportPreview.textContent);
       const old = els.copyExport.textContent;
@@ -896,7 +879,6 @@
       URL.revokeObjectURL(url);
     });
 
-    // Local JSON/CSV Upload
     els.traceUpload.addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -909,7 +891,7 @@
             const parsed = JSON.parse(text);
             steps = Array.isArray(parsed) ? parsed : (parsed.steps || []);
           } else {
-            const lines = text.trim().split(/\\r?\\n/);
+            const lines = text.trim().split(/\r?\n/);
             const headers = lines[0].split(",").map((h) => h.trim().toLowerCase());
             steps = lines.slice(1).map((line, i) => {
               const cols = line.split(",").map((c) => c.trim());
